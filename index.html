@@ -380,6 +380,39 @@
   }
   .book:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px;}
 
+  /* Ημερομηνία πρώτης ανάρτησης στο GitHub */
+  [data-uploaded]{position:relative;}
+  .upload-date{
+    position:absolute;
+    left:50%;
+    bottom:12px;
+    z-index:20;
+    transform:translate(-50%, 5px);
+    padding:4px 7px;
+    border:1px solid rgba(255,255,255,0.68);
+    border-radius:3px;
+    background:rgba(7,11,18,0.88);
+    box-shadow:0 4px 12px rgba(0,0,0,0.55);
+    color:#fff;
+    font-family:'Cormorant Garamond', serif;
+    font-size:14px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.03em;
+    white-space:nowrap;
+    writing-mode:horizontal-tb;
+    text-orientation:mixed;
+    text-shadow:0 1px 2px #000;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+  }
+  .slot:hover .upload-date,
+  .slot:focus-within .upload-date{
+    opacity:1;
+    transform:translate(-50%, 0);
+  }
+
 
   /* ---------- The Four Cardinal Virtues: front-facing antique book ---------- */
   .slot--cardinal{
@@ -992,6 +1025,46 @@
   .slot:focus-within .book--featured-gr{
     transform:translateY(-14px) rotate(-1deg) scale(1.15);
   }
+  /* Λευκή ράχη με μπλε πλεκτό κορδόνι */
+  .book--light-path{
+    width:58px;
+    height:315px;
+    padding:13px 7px 10px;
+    border:4px solid transparent;
+    border-radius:5px 5px 3px 3px;
+    background:
+      linear-gradient(90deg, rgba(10,36,82,0.10), transparent 16%, transparent 82%, rgba(10,36,82,0.14)),
+      radial-gradient(ellipse 100% 34% at 50% 8%, #ffffff 0%, #fbfaf4 55%, #f0ede4 100%) padding-box,
+      repeating-linear-gradient(45deg,
+        #092d69 0 4px,
+        #3d6fae 4px 7px,
+        #dbe8f8 7px 9px,
+        #174785 9px 13px) border-box;
+    box-shadow:
+      inset 0 0 0 1px rgba(201,162,75,0.38),
+      inset 5px 0 9px rgba(18,54,102,0.08),
+      3px 0 9px rgba(0,0,0,0.48);
+  }
+  .book--light-path::before,
+  .book--light-path::after{
+    width:76%;
+    background:linear-gradient(90deg, transparent, #b88a27 50%, transparent);
+    opacity:.9;
+  }
+  .book--light-path .spine-title{
+    max-height:218px;
+    font-family:'Palatino Linotype', 'Book Antiqua', Palatino, 'Cormorant Garamond', serif;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.16;
+    letter-spacing:.035em;
+    color:#b88925;
+    text-shadow:0 1px 0 #fff7d9, 0 0 5px rgba(152,105,22,0.30);
+  }
+  .slot:hover .book--light-path,
+  .slot:focus-within .book--light-path{
+    transform:translateY(-14px) rotate(-1deg) scale(1.22);
+  }
   .spine-gw{
     margin-top:12px;
     font-family:'Cinzel', serif;
@@ -1442,7 +1515,7 @@
             <div class="vitrine-frame">
               <div class="vitrine-door vitrine-door--left" aria-hidden="true"><span class="vitrine-pane"></span></div>
               <div class="slot slot--beyond">
-                <div class="book-beyond">
+                <div class="book-beyond" data-uploaded="17/9/2026">
                   <img src="assets/peran-tis-syntexnias-cover.jpg" width="687" height="1024"
                        alt="Εξώφυλλο: Πέραν Της Συντεχνίας — Η Συνέχεια Του Τεκτονικού Ταξιδιού" loading="lazy" decoding="async">
                 </div>
@@ -1450,7 +1523,7 @@
               </div>
               <div class="slot slot--beyond">
                 <a class="book-beyond" target="_blank" rel="noopener"
-                   href="library/0022-the-holy-royal-arch.pdf" aria-label="The Holy Royal Arch — open PDF">
+                   href="library/0022-the-holy-royal-arch.pdf" aria-label="The Holy Royal Arch — open PDF" data-uploaded="20/9/2026">
                   <img src="assets/holy-royal-arch-cover.png" width="1024" height="1536"
                        alt="Cover: The Holy Royal Arch — History, Symbolism and the Philosophy of Recovery" loading="lazy" decoding="async">
                 </a>
@@ -1458,7 +1531,7 @@
               </div>
               <div class="slot slot--beyond">
                 <a class="book-beyond" target="_blank" rel="noopener"
-                   href="library/0023-i-iera-vasiliki-apsida.pdf" aria-label="Η Ιερά Βασιλική Αψίδα — άνοιγμα PDF">
+                   href="library/0023-i-iera-vasiliki-apsida.pdf" aria-label="Η Ιερά Βασιλική Αψίδα — άνοιγμα PDF" data-uploaded="21/9/2026">
                   <img src="assets/iera-vasiliki-apsida-cover.png" width="1024" height="1536"
                        alt="Εξώφυλλο: Η Ιερά Βασιλική Αψίδα — Ιστορία, Συμβολισμός και η Φιλοσοφία της Αποκατάστασης" loading="lazy" decoding="async">
                 </a>
@@ -1516,7 +1589,7 @@
         <!-- 0019 -->
         <div class="slot">
           <a class="book book--leather" target="_blank" rel="noopener"
-             href="library/0019-making-good-men-better.pdf">
+             href="library/0019-making-good-men-better.pdf" data-uploaded="2/9/2026">
             <span class="spine-num">No. 0019</span>
             <span class="spine-title">Making Good Men Better</span>
             <span class="spine-gw">Grand Master</span>
@@ -1576,7 +1649,7 @@
         <div class="slot slot--cover">
           <a class="book-cover" target="_blank" rel="noopener"
              href="library/0025-the-apron-of-the-grand-master.pdf"
-             aria-label="Open: The Apron of the Grand Master">
+             aria-label="Open: The Apron of the Grand Master" data-uploaded="23/9/2026">
             <img src="assets/apron-of-the-grand-master-cover.webp" width="400" height="600" alt="Cover: The Apron of the Grand Master" decoding="async" loading="lazy">
           </a>
           <div class="flyout"><h4>The Apron of the Grand Master</h4><p class="flyout-note">A Symbol of Tradition, Responsibility and Fraternal Service · M.W. Bro. Ioannis Benetatos, Grand Master · September 2026</p><a href="library/0025-the-apron-of-the-grand-master.pdf" target="_blank" rel="noopener">Read →</a></div>
@@ -1598,7 +1671,7 @@
         <!-- 0001 · ΤΟΜΟΣ 1 -->
         <div class="slot">
           <a class="book" style="--tone:var(--oxblood)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0001-Η-ΙΕΡΗ-ΓΛΩΣΣΑ-ΤΩΝ-ΣΥΜΒΟΛΩΝ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0001-Η-ΙΕΡΗ-ΓΛΩΣΣΑ-ΤΩΝ-ΣΥΜΒΟΛΩΝ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num issue">ΤΟΜΟΣ 1</span>
             <span class="spine-title">Η Ιερή Γλώσσα Των Συμβόλων</span>
           </a>
@@ -1634,14 +1707,14 @@
     <div class="wing-head">
       <span class="wing-title" id="w1">Φιλοσοφία &amp; Αρχές</span>
       <span class="wing-thread"></span>
-      <span class="wing-count">8 τόμοι</span>
+      <span class="wing-count">9 τόμοι</span>
     </div>
     <div class="case">
       <div class="row">
         <!-- 0002 -->
         <div class="slot">
           <a class="book" style="--tone:var(--forest)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0002-ΟΙ-ΑΡΕΤΕΣ-ΤΟΥ-ΤΕΚΤΟΝΑ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0002-ΟΙ-ΑΡΕΤΕΣ-ΤΟΥ-ΤΕΚΤΟΝΑ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0002</span>
             <span class="spine-title">Οι Αρετές Του Τέκτονα</span>
           </a>
@@ -1650,7 +1723,7 @@
         <!-- 0003 -->
         <div class="slot">
           <a class="book" style="--tone:var(--navy)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0003-Ο-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΑΣ-ΣΤΟΝ-21ο-ΑΙΩΝΑ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0003-Ο-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΑΣ-ΣΤΟΝ-21ο-ΑΙΩΝΑ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0003</span>
             <span class="spine-title">Ο Ελευθεροτέκτονας Στον 21ο Αιώνα</span>
           </a>
@@ -1659,7 +1732,7 @@
         <!-- 0005 -->
         <div class="slot">
           <a class="book" style="--tone:var(--umber)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0005-ΤΟ-ΤΕΚΤΟΝΙΚΟ-ΜΑΝΙΦΕΣΤΟ-ΤΟΥ-21ου-ΑΙΩΝΑ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0005-ΤΟ-ΤΕΚΤΟΝΙΚΟ-ΜΑΝΙΦΕΣΤΟ-ΤΟΥ-21ου-ΑΙΩΝΑ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0005</span>
             <span class="spine-title">Το Τεκτονικό Μανιφέστο Του 21ου Αιώνα</span>
           </a>
@@ -1668,7 +1741,7 @@
         <!-- 0006 -->
         <div class="slot">
           <a class="book" style="--tone:var(--plum)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0006-Η-ΑΔΕΛΦΟΣΥΝΗ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0006-Η-ΑΔΕΛΦΟΣΥΝΗ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0006</span>
             <span class="spine-title">Η Αδελφοσύνη</span>
           </a>
@@ -1677,7 +1750,7 @@
         <!-- 0009 -->
         <div class="slot">
           <a class="book" style="--tone:var(--oxblood)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0009-ΕΠΙΣΤΡΟΦΗ-ΣΤΑ-ΘΕΜΕΛΙΩΔΗ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0009-ΕΠΙΣΤΡΟΦΗ-ΣΤΑ-ΘΕΜΕΛΙΩΔΗ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0009</span>
             <span class="spine-title">Επιστροφή Στα Θεμελιώδη</span>
           </a>
@@ -1686,7 +1759,7 @@
         <!-- 0018: προσωρινά κρυμμένος κατόπιν αιτήματος — επαναφορά: αφαιρέστε το " is-hidden" -->
         <div class="slot is-hidden">
           <a class="book" style="--tone:var(--plum)" target="_blank" rel="noopener"
-             href="library/0018-o-vasilias-prepei-na-pethanei.pdf">
+             href="library/0018-o-vasilias-prepei-na-pethanei.pdf" data-uploaded="1/9/2026">
             <span class="spine-num">Αρ. 0018</span>
             <svg class="spine-crown" viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
@@ -1713,7 +1786,7 @@
         <div class="slot">
           <a class="book book--featured-gr" target="_blank" rel="noopener"
              href="library/0019-na-kanoume-tous-kalous-anthropous-kalyterous.pdf"
-             aria-label="Άνοιγμα: Να Κάνουμε Τους Καλούς Ανθρώπους Καλύτερους">
+             aria-label="Άνοιγμα: Να Κάνουμε Τους Καλούς Ανθρώπους Καλύτερους" data-uploaded="2/9/2026">
             <span class="spine-title">Να Κάνουμε Τους Καλούς Ανθρώπους Καλύτερους</span>
             <time class="spine-date" datetime="2026-09-02">2-9-26</time>
           </a>
@@ -1722,7 +1795,7 @@
         <!-- 0020 · Οι Τέσσερις Θεμελιώδεις Αρετές -->
         <div class="slot slot--cardinal">
           <a class="book-cardinal" target="_blank" rel="noopener"
-             href="library/0020-tesseris-themeliodeis-aretes.pdf">
+             href="library/0020-tesseris-themeliodeis-aretes.pdf" data-uploaded="3/9/2026">
             <span class="cardinal-pages cardinal-pages--fore" aria-hidden="true"></span>
             <span class="cardinal-pages cardinal-pages--tail" aria-hidden="true"></span>
             <span class="cardinal-corner cardinal-corner--tl" aria-hidden="true"></span>
@@ -1758,10 +1831,19 @@
         <div class="slot">
           <a class="book js-announce" style="--tone:var(--navy)" target="_blank" rel="noopener"
              href="https://drive.google.com/file/d/1XYrj20blG6KUuIM1DOle6hK4TGEwx97U/view?usp=sharing"
-             data-announce="ΑΝΑΡΤΗΘΗΚΕ 21 ΟΚΤΩΒΡΙΟΥ 2026">
+             data-announce="ΑΝΑΡΤΗΘΗΚΕ 21 ΟΚΤΩΒΡΙΟΥ 2026" data-uploaded="21/10/2026">
             <span class="spine-title">Ο Μέντορας</span>
           </a>
           <div class="flyout"><h4>Ο Μέντορας</h4><p class="flyout-note">Αναρτήθηκε 21 Οκτωβρίου 2026</p><a class="js-announce" href="https://drive.google.com/file/d/1XYrj20blG6KUuIM1DOle6hK4TGEwx97U/view?usp=sharing" target="_blank" rel="noopener" data-announce="ΑΝΑΡΤΗΘΗΚΕ 21 ΟΚΤΩΒΡΙΟΥ 2026">Ανάγνωση →</a></div>
+        </div>
+        <!-- Βαδίζοντας προς το Φως · 1 Δεκεμβρίου 2026 -->
+        <div class="slot">
+          <a class="book book--light-path" target="_blank" rel="noopener"
+             href="library/vadizontas-pros-to-fos.pdf"
+             aria-label="Άνοιγμα: Βαδίζοντας προς το Φως" data-uploaded="1/12/2026">
+            <span class="spine-title">ΒΑΔΙΖΟΝΤΑΣ ΠΡΟΣ ΤΟ ΦΩΣ</span>
+          </a>
+          <div class="flyout"><h4>Βαδίζοντας προς το Φως</h4><p class="flyout-note">Ομιλία του Μεγάλου Διδασκάλου · Σεβτ. Αδ. Ιωάννης Μπενετάτος · 1 Δεκεμβρίου 2026</p><a href="library/vadizontas-pros-to-fos.pdf" target="_blank" rel="noopener">Ανάγνωση →</a></div>
         </div>
         <div class="shelf-label"><span class="lead">Philosophy</span><span>and Principles</span></div>
       </div>
@@ -1779,7 +1861,7 @@
       <div class="row">
         <div class="slot">
           <a class="book" style="--tone:var(--forest)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0007-ΤΑ-ΟΡΟΣΗΜΑ-ΤΟΥ-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΙΣΜΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0007-ΤΑ-ΟΡΟΣΗΜΑ-ΤΟΥ-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΙΣΜΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0007</span>
             <span class="spine-title">Τα Ορόσημα Του Ελευθεροτεκτονισμού</span>
           </a>
@@ -1787,7 +1869,7 @@
         </div>
         <div class="slot">
           <a class="book" style="--tone:var(--navy)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0010-ΤΑ-ΟΡΟΣΗΜΑ-ΤΟΥ-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΙΣΜΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0010-ΤΑ-ΟΡΟΣΗΜΑ-ΤΟΥ-ΕΛΕΥΘΕΡΟΤΕΚΤΟΝΙΣΜΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0010</span>
             <span class="spine-title">Τα Ορόσημα Του Ελευθεροτεκτονισμού Β΄</span>
           </a>
@@ -1796,7 +1878,7 @@
         <!-- 0011: προσωρινά κρυμμένος κατόπιν αιτήματος — επαναφορά: αφαιρέστε το " is-hidden" -->
         <div class="slot is-hidden">
           <a class="book" style="--tone:var(--umber)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0011-Η-ΤΕΧΝΗ-ΤΗΣ-ΔΙΑΔΟΧΗΣ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0011-Η-ΤΕΧΝΗ-ΤΗΣ-ΔΙΑΔΟΧΗΣ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0011</span>
             <span class="spine-title">Η Τέχνη Της Διαδοχής</span>
           </a>
@@ -1818,7 +1900,7 @@
       <div class="row">
         <div class="slot">
           <a class="book book--leather" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0008-ΠΕΡΙ-ΤΕΚΤΟΝΙΚΗΣ-ΔΙΟΙΚΗΣΗΣ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0008-ΠΕΡΙ-ΤΕΚΤΟΝΙΚΗΣ-ΔΙΟΙΚΗΣΗΣ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0008</span>
             <span class="spine-title">Περί Τεκτονικής Διοικήσεως</span>
             <span class="spine-gw">George Washington</span>
@@ -1827,7 +1909,7 @@
         </div>
         <div class="slot">
           <a class="book" style="--tone:var(--oxblood)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0004-ΟΙ-ΕΞΙ-ΠΙΝΑΚΕΣ-ΧΑΡΑΞΕΩΣ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0004-ΟΙ-ΕΞΙ-ΠΙΝΑΚΕΣ-ΧΑΡΑΞΕΩΣ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0004</span>
             <span class="spine-title">Οι Έξι Πίνακες Χαράξεως</span>
           </a>
@@ -1837,7 +1919,7 @@
         <div class="slot slot--cover">
           <a class="book-cover" target="_blank" rel="noopener"
              href="library/0024-to-perizoma-tou-megalou-didaskalou.pdf"
-             aria-label="Άνοιγμα: Το Περίζωμα του Μεγάλου Διδασκάλου">
+             aria-label="Άνοιγμα: Το Περίζωμα του Μεγάλου Διδασκάλου" data-uploaded="23/9/2026">
             <img src="assets/perizoma-megalou-didaskalou-cover.webp" width="400" height="600" alt="Εξώφυλλο: Το Περίζωμα του Μεγάλου Διδασκάλου" decoding="async" loading="lazy">
           </a>
           <div class="flyout"><h4>Το Περίζωμα του Μεγάλου Διδασκάλου</h4><p class="flyout-note">Σύμβολο ευθύνης, παραδόσεως και αδελφικής υπηρεσίας · Σεβτ. Αδ. Ιωάννης Μπενετάτος, Μέγας Διδάσκαλος · Σεπτέμβριος 2026</p><a href="library/0024-to-perizoma-tou-megalou-didaskalou.pdf" target="_blank" rel="noopener">Ανάγνωση →</a></div>
@@ -1847,7 +1929,7 @@
           <a class="book-cover book-cover--3x4 js-announce" target="_blank" rel="noopener"
              href="https://drive.google.com/file/d/1FW9MwMTZXgNFqpbOlY8b6etynLdXfsYV/view?usp=sharing"
              data-announce="ΑΝΑΡΤΗΘΗΚΕ 21 ΟΚΤΩΒΡΙΟΥ 2026"
-             aria-label="Άνοιγμα: Η Αλυσίδα του Μεγάλου Αξιωματικού">
+             aria-label="Άνοιγμα: Η Αλυσίδα του Μεγάλου Αξιωματικού" data-uploaded="21/10/2026">
             <img src="assets/alysida-megalou-axiomatikou-cover.webp?v=2" width="450" height="600" alt="Εξώφυλλο: Η Αλυσίδα του Μεγάλου Αξιωματικού" decoding="async" loading="lazy">
           </a>
           <div class="flyout"><h4>Η Αλυσίδα του Μεγάλου Αξιωματικού</h4><p class="flyout-note">Τιμή ή ευθύνη και υπηρεσία; · Σεβτ. Αδ. Ιωάννης Μπενετάτος, Μέγας Διδάσκαλος · Αναρτήθηκε 21 Οκτωβρίου 2026</p><a class="js-announce" href="https://drive.google.com/file/d/1FW9MwMTZXgNFqpbOlY8b6etynLdXfsYV/view?usp=sharing" target="_blank" rel="noopener" data-announce="ΑΝΑΡΤΗΘΗΚΕ 21 ΟΚΤΩΒΡΙΟΥ 2026">Ανάγνωση →</a></div>
@@ -1872,7 +1954,7 @@
         <!-- 0012: προσωρινά κρυμμένος κατόπιν αιτήματος — επαναφορά: αφαιρέστε το " is-hidden" -->
         <div class="slot is-hidden">
           <a class="book" style="--tone:var(--forest)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0012-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΜΑΘΗΤΗ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0012-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΜΑΘΗΤΗ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0012</span>
             <span class="spine-title">Emulation — Πίνακας Χαράξεως Μαθητή</span>
           </a>
@@ -1881,7 +1963,7 @@
         <!-- 0013: προσωρινά κρυμμένος κατόπιν αιτήματος — επαναφορά: αφαιρέστε το " is-hidden" -->
         <div class="slot is-hidden">
           <a class="book" style="--tone:var(--navy)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0013-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΕΤΑΙΡΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0013-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΕΤΑΙΡΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0013</span>
             <span class="spine-title">Emulation — Πίνακας Χαράξεως Εταίρου</span>
           </a>
@@ -1890,7 +1972,7 @@
         <!-- 0014: προσωρινά κρυμμένος κατόπιν αιτήματος — επαναφορά: αφαιρέστε το " is-hidden" -->
         <div class="slot is-hidden">
           <a class="book" style="--tone:var(--umber)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0014-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΔΙΔΑΣΚΑΛΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0014-EMULATION-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΔΙΔΑΣΚΑΛΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0014</span>
             <span class="spine-title">Emulation — Πίνακας Χαράξεως Διδασκάλου</span>
           </a>
@@ -1901,7 +1983,7 @@
         </div>
         <div class="slot">
           <a class="book" style="--tone:var(--plum)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0015-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΜΑΘΗΤΗ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0015-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΜΑΘΗΤΗ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0015</span>
             <span class="spine-title">Scottish Rite — Πίνακας Χαράξεως Μαθητή</span>
           </a>
@@ -1909,7 +1991,7 @@
         </div>
         <div class="slot">
           <a class="book" style="--tone:var(--oxblood)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0016-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΕΤΑΙΡΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0016-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΕΤΑΙΡΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0016</span>
             <span class="spine-title">Scottish Rite — Πίνακας Χαράξεως Εταίρου</span>
           </a>
@@ -1917,7 +1999,7 @@
         </div>
         <div class="slot">
           <a class="book" style="--tone:var(--forest)" target="_blank" rel="noopener"
-             href="https://nglgreece.org/wp-content/uploads/2026/08/0017-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΔΙΔΑΣΚΑΛΟΥ.pdf">
+             href="https://nglgreece.org/wp-content/uploads/2026/08/0017-SCOTTISH-RITE-ΠΙΝΑΚΑΣ-ΧΑΡΑΞΕΩΣ-ΔΙΔΑΣΚΑΛΟΥ.pdf" data-uploaded="29/8/2026">
             <span class="spine-num">Αρ. 0017</span>
             <span class="spine-title">Scottish Rite — Πίνακας Χαράξεως Διδασκάλου</span>
           </a>
@@ -2262,6 +2344,17 @@
 <div class="announce" id="announce" role="dialog" aria-modal="true" aria-live="assertive" aria-hidden="true">
   <div class="announce-box"><p class="announce-text" id="announce-text"></p></div>
 </div>
+<script>
+(function(){
+  [].slice.call(document.querySelectorAll('[data-uploaded]')).forEach(function(book){
+    var date = document.createElement('span');
+    date.className = 'upload-date';
+    date.textContent = book.getAttribute('data-uploaded');
+    date.setAttribute('aria-hidden', 'true');
+    book.appendChild(date);
+  });
+})();
+</script>
 <script>
 (function(){
   var box = document.getElementById('announce'),
