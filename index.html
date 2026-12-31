@@ -1723,6 +1723,115 @@
     font-size:14px;
   }
 
+  /* Παρακαταθήκη · η ελληνική ηχογράφηση */
+  .legacy-podcast{
+    width:min(100%, 580px);
+    margin:6px auto 0;
+    padding:13px 18px;
+    background:
+      linear-gradient(105deg, #531c1d69, transparent 56%),
+      linear-gradient(#302015, #1d130d);
+    border:1px solid #aa814b72;
+    border-radius:7px;
+    box-shadow:inset 0 0 0 3px #1c100c8f, inset 0 0 0 4px #b58b4826, 0 8px 18px -9px #000b;
+    scroll-margin-top:clamp(28px, 42vh, 420px);
+  }
+  .legacy-podcast .play{width:62px; height:62px; padding:5px;}
+  .legacy-info{flex:1; min-width:0;}
+  .legacy-podcast .episode-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+  }
+  .episode-heading{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:3px 12px;
+    line-height:1.28;
+    margin:0;
+    font-weight:normal;
+    font-size:15px;
+    color:var(--ink-dim);
+  }
+  .episode-heading strong{
+    font:700 19px/1.2 Georgia,'Times New Roman',serif;
+    color:var(--gold-bright);
+    text-shadow:0 1px 2px #140906;
+  }
+  .episode-download{
+    display:grid;
+    place-items:center;
+    flex:0 0 42px;
+    height:42px;
+    margin:-4px -6px -4px 0;
+    color:var(--gold-bright);
+    border-radius:4px;
+  }
+  .episode-download:hover{background:#ffdf9112; color:#ffeabc;}
+  .episode-download:focus-visible,.episode-slider:focus-visible{
+    outline:2px solid #ffeabc;
+    outline-offset:2px;
+  }
+  .episode-line{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font:14px/1.3 Georgia,'Times New Roman',serif;
+    font-variant-numeric:tabular-nums lining-nums;
+    color:var(--ink);
+  }
+  .episode-line .t-end{color:var(--gold-bright);}
+  .episode-line .t-now{min-width:3ch;}
+  .episode-slider{
+    --played:0%;
+    flex:1;
+    min-width:0; width:100%; margin:0; padding:0;
+    height:32px;
+    cursor:pointer;
+    -webkit-appearance:none; appearance:none;
+    background:linear-gradient(to right,#c38d35,#ffe7a0 var(--played),#ffffff30 var(--played)) center / 100% 5px no-repeat;
+    accent-color:var(--gold-bright);
+    touch-action:pan-y;
+  }
+  .episode-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:14px; height:14px;
+    background:radial-gradient(circle at 35% 20%,#fff5cd,#dbb055 65%,#926728);
+    border-radius:50%;
+    box-shadow:0 1px 4px #0009;
+  }
+  .episode-slider::-moz-range-thumb{
+    width:14px; height:14px;
+    background:var(--gold-bright);
+    border:0;
+    border-radius:50%;
+    box-shadow:0 1px 4px #0009;
+  }
+  .episode-slider::-moz-range-track{background:transparent;}
+  .episode-status{font-size:14px; color:var(--gold-bright);}
+  .episode-status:empty{display:none;}
+  .episode-controls{width:min(220px,100%);}
+  @media (max-width:860px){
+    .episode-controls{width:auto; flex:1; min-width:0;}
+  }
+  @media (max-width:535px){
+    .legacy-podcast{padding:10px 12px; gap:11px;}
+    .legacy-podcast .play{width:50px; height:50px; padding:4px;}
+    .legacy-podcast .play svg{width:23px; height:23px;}
+    .episode-heading{font-size:14px; flex-direction:column; gap:2px;}
+    .episode-heading strong{font-size:17px;}
+    .episode-line{font-size:13px; gap:7px;}
+    .episode-download{flex-basis:40px;}
+    .episode-track{padding-inline:10px;}
+    .episode-track .player{min-width:0; gap:10px;}
+    .episode-track .play{width:52px; height:52px; padding:4px;}
+  }
+  @media (forced-colors:active){
+    .episode-slider{-webkit-appearance:auto; appearance:auto;}
+  }
+
   /* ---------- Footer ---------- */
   footer{
     text-align:center;
@@ -1832,6 +1941,32 @@
         <span class="legacy-inscription legacy-gilt" aria-hidden="true">Legacy</span>
         <span class="legacy-action">Read PDF<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg></span>
       </a>
+    </div>
+    <div class="player legacy-podcast" id="parakatathiki-podcast" lang="el" role="group" aria-labelledby="parakatathiki-title">
+        <button class="play" type="button" aria-label="Αναπαραγωγή ή παύση — Παρακαταθήκη" aria-pressed="false" aria-controls="parakatathiki-audio">
+          <span class="play-face">
+            <svg viewBox="0 0 24 24" class="ico-play" aria-hidden="true"><path d="M8 5.2 19 12 8 18.8 Z"/></svg>
+            <svg viewBox="0 0 24 24" class="ico-pause" aria-hidden="true"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z"/></svg>
+          </span>
+        </button>
+        <div class="legacy-info">
+          <div class="episode-head">
+            <h3 class="episode-heading" id="parakatathiki-title"><strong>Παρακαταθήκη</strong> <span>Podcast στα ελληνικά</span></h3>
+            <a class="episode-download" href="audio/parakatathiki-2027.m4a" download="Parakatathiki_2027.m4a"
+               title="Λήψη podcast (M4A, 12 MB)" aria-label="Λήψη podcast Παρακαταθήκη (M4A, 12 MB)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+              </svg>
+            </a>
+          </div>
+          <div class="episode-line">
+            <span class="t-now">0:00</span>
+            <input type="range" class="episode-slider" aria-label="Θέση αναπαραγωγής — Παρακαταθήκη" min="0" max="1634" value="0" step="1">
+            <span class="t-end">27:14</span>
+          </div>
+          <div class="episode-status" role="status"></div>
+        </div>
+        <audio id="parakatathiki-audio" preload="none" src="audio/parakatathiki-2027.m4a"></audio>
     </div>
   </section>
 
@@ -2391,6 +2526,32 @@
       <p class="nook-title" id="nooktitle">Ακούστε</p>
       <p class="nook-sub">Η προφορική συλλογή ακολουθεί τα κείμενα: κάθε επεισόδιο αντιστοιχεί στην ομώνυμη ενότητα του τόμου.</p>
 
+      <article class="chapter" aria-labelledby="ch-parakatathiki">
+        <h3 class="chapter-title" id="ch-parakatathiki">Παρακαταθήκη</h3>
+        <div class="track episode-track">
+          <span class="track-head">
+            <a class="track-title" href="library/parakatathiki-2027.pdf" target="_blank" rel="noopener">Πρωτοχρονιάτικο μήνυμα και ομιλία</a>
+            <span class="track-ref">Ιωάννης Μπενετάτος, Μέγας Διδάσκαλος · 2027</span>
+          </span>
+          <div class="player" data-recording="parakatathiki-audio" role="group" aria-labelledby="ch-parakatathiki">
+            <button class="play" type="button" aria-label="Αναπαραγωγή ή παύση — Παρακαταθήκη" aria-pressed="false" aria-controls="parakatathiki-audio">
+              <span class="play-face">
+                <svg viewBox="0 0 24 24" class="ico-play" aria-hidden="true"><path d="M8 5.2 19 12 8 18.8 Z"/></svg>
+                <svg viewBox="0 0 24 24" class="ico-pause" aria-hidden="true"><path d="M7.5 5h3.4v14H7.5zM13.1 5h3.4v14h-3.4z"/></svg>
+              </span>
+            </button>
+            <div class="episode-controls">
+              <div class="episode-line">
+                <span class="t-now">0:00</span>
+                <input type="range" class="episode-slider" aria-label="Θέση αναπαραγωγής — Παρακαταθήκη" min="0" max="1634" value="0" step="1">
+                <span class="t-end">27:14</span>
+              </div>
+              <div class="episode-status" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <article class="chapter" aria-labelledby="ch-symbols">
         <h3 class="chapter-title" id="ch-symbols">Ιερά Σύμβολα</h3>
         <p class="chapter-note">Και οι δεκατέσσερις ενότητες του τόμου Αρ. 0001, ηχογραφημένες στο σύνολό τους.</p>
@@ -2764,6 +2925,7 @@
   }
   players.forEach(function(pl){
     var audio = pl.querySelector('audio');
+    if (!audio && pl.dataset.recording) audio = document.getElementById(pl.dataset.recording);
     if (!audio) return;
     var btn   = pl.querySelector('.play'),
         bar   = pl.querySelector('.bar'),
@@ -2775,7 +2937,7 @@
       if (audio.paused){
         players.forEach(function(other){
           var otherAudio = other.querySelector('audio');
-          if (other !== pl && otherAudio) otherAudio.pause();
+          if (otherAudio && otherAudio !== audio) otherAudio.pause();
         });
         var p = audio.play();
         if (p && p.catch) p.catch(function(){ if (end) end.textContent = 'μη διαθέσιμο'; });
@@ -2795,6 +2957,50 @@
       if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
       if (now) now.textContent = fmt(audio.currentTime);
     });
+    var seek = pl.querySelector('.episode-slider');
+    if (seek) {
+      var status = pl.querySelector('.episode-status');
+      function progress(){
+        var t = audio.ended ? 0 : (audio.pendingSeek == null ? audio.currentTime : audio.pendingSeek);
+        var length = Number.isFinite(audio.duration) && audio.duration > 0 ? Math.round(audio.duration) : 1634;
+        seek.max = length;
+        seek.value = Math.floor(t);
+        seek.style.setProperty('--played', (100 * t / length) + '%');
+        seek.setAttribute('aria-valuetext', fmt(t) + ' από ' + fmt(length));
+        now.textContent = fmt(t);
+        end.textContent = fmt(length);
+      }
+      seek.addEventListener('input', function(){
+        var target = Number(seek.value);
+        if (audio.readyState >= 1) {
+          audio.currentTime = target;
+        } else {
+          audio.pendingSeek = target;
+          if (audio.preload === 'none') {
+            audio.preload = 'metadata';
+            audio.load();
+          }
+        }
+        progress();
+      });
+      audio.addEventListener('loadedmetadata', function(){
+        if (audio.pendingSeek != null) {
+          audio.currentTime = audio.pendingSeek;
+          delete audio.pendingSeek;
+        }
+        progress();
+      });
+      audio.addEventListener('playing', function(){ status.textContent = ''; });
+      audio.addEventListener('error', function(){
+        status.textContent = 'Η αναπαραγωγή δεν είναι διαθέσιμη. Δοκιμάστε τη λήψη του αρχείου.';
+        btn.removeAttribute('data-playing');
+        btn.setAttribute('aria-pressed','false');
+        progress();
+      });
+      audio.addEventListener('timeupdate', progress);
+      audio.addEventListener('ended', progress);
+      progress();
+    }
     if (bar) {
       bar.addEventListener('click', function(e){
         var r = bar.getBoundingClientRect();
