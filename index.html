@@ -1118,6 +1118,87 @@
       2px 0 8px rgba(0,0,0,0.5);
   }
   .book--leather .spine-title{max-height:164px;}
+  /* In English · 0026 */
+  #w-en{scroll-margin-top:24px;}
+  .book--serve{
+    width:76px;
+    background:
+      linear-gradient(90deg, #020812a8, transparent 12%, #abcde61a 26%, transparent 62%, #0003 88%, #020712a8),
+      repeating-linear-gradient(118deg, #fff1 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(38deg, #0001 0 2px, transparent 2px 6px),
+      linear-gradient(180deg, #1d385a 0%, #142e4c 50%, #0b1c34 100%);
+  }
+  .book--serve::before, .book--serve::after{
+    width:84%;
+    margin:0;
+    height:3px;
+    opacity:.95;
+    background:linear-gradient(90deg, #977130, #f8dfa2 38%, #ce9c42 84%, #86612a);
+    box-shadow:0 1px 2px #000b;
+  }
+  .book--serve .spine-num{
+    margin:9px 0 5px;
+    font-size:12px;
+    line-height:16px;
+  }
+  .book--serve .spine-title{
+    display:block;
+    height:164px;
+    font:700 16px/1.26 Georgia, 'Times New Roman', serif;
+    text-align:center;
+    letter-spacing:.025em;
+    text-shadow:1px 1px 2px #000b;
+    color:#ffe19c;
+  }
+  .book--serve .spine-title span{display:block; white-space:nowrap;}
+  .book--serve .spine-gw{
+    margin-top:auto;
+    font:italic 10px/14px Georgia, 'Times New Roman', serif;
+    letter-spacing:.02em;
+  }
+  .book--serve .spine-date{
+    margin:7px 0 8px;
+    width:84%;
+    border-top:1px solid #d5ab59;
+    padding-top:5px;
+    font:700 19px/21px Georgia, 'Times New Roman', serif;
+    text-align:center;
+    font-variant-numeric:lining-nums;
+    text-shadow:0 1px 2px #000b;
+    color:#ffdf91;
+  }
+  .book--serve .upload-date{top:19px; bottom:auto; font-size:12px;}
+  .slot--serve:is(:hover, :focus-within) .spine-num{visibility:hidden;}
+  .slot--serve .flyout{bottom:calc(130% + 17px);}
+  .slot--serve .flyout::before{
+    content:""; position:absolute; top:100%; left:0; width:92px; height:18px;
+  }
+  .slot--serve .flyout-note{color:var(--gold-bright); font-size:14px;}
+  @media (max-width:1060px){
+    .wing-en .en-pod{display:grid; grid-template-columns:repeat(2, 1fr); margin-left:6px; gap:15px;}
+    .wing-en .slot--cover{margin-left:8px;}
+  }
+  @media (max-width:900px){
+    .wing-en .row{padding-top:5px;}
+    .slot--serve .flyout{display:none;}
+    .wing-en .slot--serve:is(:hover, :focus-within) .book{transform:translateY(-3px);}
+    .wing-en .play{width:60px; height:60px; padding:5px;}
+  }
+  @media (max-width:450px){
+    .wing-en .wing-head{gap:7px;}
+    .wing-en .wing-title{font-size:clamp(17px, 5.3vw, 23px); gap:9px;}
+    .wing-en .wing-count{white-space:nowrap;}
+    .wing-en .row{gap:10px;}
+    .wing-en .en-pod{margin-left:0; gap:16px 8px;}
+    .wing-en .pod-name{font-size:11px;}
+    .wing-en .pod-state{font-size:10px;}
+    .wing-en .play{width:51px; height:51px;}
+  }
+  @media (max-width:340px){
+    .wing-en .row{gap:7px;}
+    .wing-en .en-pod{column-gap:5px;}
+    .wing-en .play{width:47px; height:47px;}
+  }
   /* Ειδική ελληνική έκδοση του “Make Good Men Better” */
   .book--featured-gr{
     width:96px;
@@ -1748,11 +1829,28 @@
         In English
       </span>
       <span class="wing-thread"></span>
-      <span class="wing-count">2 volumes</span>
+      <span class="wing-count">3 volumes</span>
     </div>
     <p class="wing-intro">As in Greece we count many foreign Brethren among us, a part of our work is offered in English as well. The papers below are published in English, with their recorded readings beside them where available.</p>
     <div class="case">
       <div class="row">
+        <!-- 0026 -->
+        <div class="slot slot--serve" id="serve-to-lead" lang="en">
+          <a class="book book--leather book--serve" target="_blank" rel="noopener"
+             href="library/serve-to-lead-2027.pdf" data-uploaded="1/1/2027"
+             aria-label="Serve to Lead or Lead to Serve? — Ioannis Benetatos, Grand Master. 2027. Open PDF in a new tab.">
+            <span class="spine-num">No. 0026</span>
+            <span class="spine-title"><span>Serve to Lead</span> <span>or Lead to Serve?</span></span>
+            <span class="spine-gw">Grand Master</span>
+            <time class="spine-date" datetime="2027">2027</time>
+          </a>
+          <div class="flyout flyout--wide">
+            <h4>Serve to Lead or Lead to Serve?</h4>
+            <p class="flyout-note">What should come first—and why?</p>
+            <p class="flyout-note">Ioannis Benetatos, Grand Master</p>
+            <a href="library/serve-to-lead-2027.pdf" target="_blank" rel="noopener">Read PDF →</a>
+          </div>
+        </div>
         <!-- 0019 -->
         <div class="slot">
           <a class="book book--leather" target="_blank" rel="noopener"
