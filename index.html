@@ -1190,34 +1190,45 @@
     .wing-en .wing-title{font-size:clamp(17px, 5.3vw, 23px); gap:9px;}
     .wing-en .wing-count{white-space:nowrap;}
   }
-  /* The statuette stands to the left of the books on the English shelf. */
+  /* Keep the hand on the spine as the shelf adapts to narrow screens. */
+  #freemasonry-a-way-of-life{
+    --statue-width:118px;
+    --grip:5px;
+    margin-left:calc(var(--statue-width) - var(--grip));
+    isolation:isolate;
+  }
   .wing-en .shelf-statuette{
-    position:relative;
-    order:-1;
-    flex:none;
-    width:88px;
-    margin:0 6px -6px 0;
+    position:absolute;
+    bottom:-6px;
+    right:calc(100% - var(--grip));
+    width:var(--statue-width);
     pointer-events:none;
+    z-index:1;
   }
   .shelf-statuette::before, .shelf-statuette::after{
     content:"";
     position:absolute;
-    inset:-8% -32% 0;
+    inset:-8% 0 0 -29%;
     background:radial-gradient(ellipse, #ecc8831c, transparent 70%);
   }
   .shelf-statuette::after{
-    inset:auto -17% -3px -15%;
-    height:23px;
-    background:radial-gradient(ellipse, #070302c9 20%, transparent 70%);
-    transform:rotate(4deg);
+    inset:auto 17% -7px -9%;
+    height:16px;
+    background:radial-gradient(ellipse, #070302db 24%, transparent 70%);
   }
   .shelf-statuette svg{
+    z-index:1;
     display:block;
     position:relative;
-    z-index:1;
     width:100%;
     height:auto;
-    filter:drop-shadow(3px 4px 3px #0e0805a8) drop-shadow(7px 4px 8px #0b070450);
+    filter:drop-shadow(1px 1px 1px #0e08058c) drop-shadow(4px 3px 5px #0b07046b);
+  }
+  .book--way{transform-origin:bottom left;}
+  @media (min-width:901px){
+    #freemasonry-a-way-of-life:is(:hover,:focus-within) .book--way{
+      transform:translateY(-14px) scale(1.3);
+    }
   }
   .wing-en .shelf-plank{position:relative;}
   .wing-en .shelf-plank::before{
@@ -1234,10 +1245,10 @@
     .wing-en .shelf-label{padding-left:6px;}
   }
   @media (max-width:640px){
-    .wing-en .shelf-statuette{width:78px; margin-right:0;}
+    #freemasonry-a-way-of-life{--statue-width:105px;}
   }
   @media (max-width:570px){
-    .wing-en .row{margin-inline:-10px; padding-inline:4px; gap:8px;}
+    .wing-en .row{margin-inline:-10px; padding-inline:4px; gap:6px;}
     .wing-en .en-pod{margin-left:0; column-gap:6px;}
     .wing-en .play{width:50px; height:50px;}
     .wing-en .pod-name{font-size:11px;}
@@ -1257,11 +1268,16 @@
     .book--address .spine-gw{font-size:9px; letter-spacing:0;}
     .book--address .spine-date{font-size:17px;}
     .book--address .upload-date{font-size:11px; padding-inline:4px;}
-    .wing-en .shelf-statuette{width:clamp(63px, 25vw - 18px, 78px);}
+    #freemasonry-a-way-of-life{--statue-width:clamp(90px, 25vw - 2px, 101px);}
   }
   @media (max-width:359px){
     .wing-en .row{gap:5px;}
     .wing-en .book:not(.book--address){width:43px;}
+  }
+  @media (max-width:343px){
+    #freemasonry-a-way-of-life{--statue-width:84px;}
+    .wing-en .row{gap:4px; padding-inline:1px;}
+    .wing-en .case{margin-inline:-12px;}
   }
   @media (max-width:375px){
     .book--address .spine-gw{max-width:42px; font-size:10px; line-height:11px;}
@@ -1909,6 +1925,11 @@
       <div class="row">
         <!-- 0027 -->
         <div class="slot slot--address" id="freemasonry-a-way-of-life" lang="en">
+          <div class="shelf-statuette" aria-hidden="true">
+            <svg viewBox="250 70 680 1436" width="118" height="249" focusable="false">
+              <image href="assets/statuette-bookend.webp" width="1025" height="1535"/>
+            </svg>
+          </div>
           <a class="book book--leather book--address book--way" target="_blank" rel="noopener"
              href="library/freemasonry-a-way-of-life-2027.pdf" data-uploaded="1/1/2027"
              aria-label="Freemasonry: A Way of Life — Ioannis Benetatos, Grand Master. 2027. Open PDF in a new tab.">
@@ -1939,47 +1960,6 @@
             <p class="flyout-note">Ioannis Benetatos, Grand Master</p>
             <a href="library/serve-to-lead-2027.pdf" target="_blank" rel="noopener">Read PDF →</a>
           </div>
-        </div>
-        <!-- The original photograph is framed by the outline of the marble figure. -->
-        <div class="shelf-statuette" aria-hidden="true">
-          <svg viewBox="260 108 490 1392" width="88" height="250" focusable="false">
-            <defs>
-              <clipPath id="marble-outline">
-                <path clip-rule="evenodd" d="
-                  M513 113 Q535 113 554 124 Q560 127 562 134
-                  C580 135 589 168 586 202 Q594 199 591 213
-                  Q592 222 589 235 Q585 254 577 253 L570 253
-                  Q570 270 568 288 L579 297 Q585 310 609 325
-                  L652 342 L648 335 L651 333 L656 336 L660 333
-                  L692 345 L695 354 L708 361 L706 368
-                  Q716 378 720 419 L731 469 L733 499
-                  Q744 575 743 602 L745 632 L741 669 L737 699 L724 760
-                  L726 765 L715 817 L713 827 L698 828
-                  L696 860 L688 887 L680 895
-                  Q686 990 682 1011 Q678 1030 650 1035
-                  Q652 1071 648 1094 Q654 1150 643 1247
-                  Q647 1281 632 1328 L627 1332 L736 1342
-                  Q743 1342 742 1352 L742 1403 Q741 1408 738 1410
-                  L658 1490 Q654 1495 645 1494 L273 1458
-                  Q267 1458 267 1450 L267 1397 Q267 1390 272 1388
-                  L387 1317 L400 1316 L405 1304
-                  Q410 1288 408 1265 L407 1245 Q409 1229 406 1206
-                  C397 1140 401 1057 389 1009 Q368 994 364 960
-                  Q341 954 341 943 L345 905 L317 881 L301 846
-                  L306 809 Q297 807 298 800 L299 734 Q302 724 298 707
-                  L303 668 L304 635 L307 602 L313 578 L328 488 L349 383
-                  Q353 368 367 364 L370 357 L377 352 L379 348 L404 337
-                  L408 340 L418 336 L422 341 Q455 329 467 315
-                  L474 303 L472 294 Q457 286 456 255
-                  Q450 253 447 229 L443 207 Q444 202 448 204
-                  Q442 184 448 160 C455 132 484 115 513 113 Z
-                  M516 1031 Q506 1069 511 1113 Q515 1149 507 1216
-                  Q513 1271 504 1315 L504 1322 L550 1328 L540 1280
-                  Q539 1262 547 1226 L539 1162 L540 1117 L526 1031 Z"/>
-              </clipPath>
-            </defs>
-            <image href="assets/grand-master-statuette.webp" width="1025" height="1536" clip-path="url(#marble-outline)"/>
-          </svg>
         </div>
         <!-- 0019 -->
         <div class="slot">
