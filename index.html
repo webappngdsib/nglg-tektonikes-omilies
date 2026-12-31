@@ -1118,17 +1118,18 @@
       2px 0 8px rgba(0,0,0,0.5);
   }
   .book--leather .spine-title{max-height:164px;}
-  /* In English · 0026 */
+  /* In English · Grand Master addresses */
   #w-en{scroll-margin-top:24px;}
-  .book--serve{
+  .book--address{
     width:76px;
     background:
       linear-gradient(90deg, #020812a8, transparent 12%, #abcde61a 26%, transparent 62%, #0003 88%, #020712a8),
       repeating-linear-gradient(118deg, #fff1 0 1px, transparent 1px 5px),
       repeating-linear-gradient(38deg, #0001 0 2px, transparent 2px 6px),
-      linear-gradient(180deg, #1d385a 0%, #142e4c 50%, #0b1c34 100%);
+      linear-gradient(180deg, var(--leather, #1d385a, #142e4c 50%, #0b1c34));
   }
-  .book--serve::before, .book--serve::after{
+  .book--way{--leather:#773039, #5c1826 50%, #350c18;}
+  .book--address::before, .book--address::after{
     width:84%;
     margin:0;
     height:3px;
@@ -1136,12 +1137,12 @@
     background:linear-gradient(90deg, #977130, #f8dfa2 38%, #ce9c42 84%, #86612a);
     box-shadow:0 1px 2px #000b;
   }
-  .book--serve .spine-num{
+  .book--address .spine-num{
     margin:9px 0 5px;
     font-size:12px;
     line-height:16px;
   }
-  .book--serve .spine-title{
+  .book--address .spine-title{
     display:block;
     height:164px;
     font:700 16px/1.26 Georgia, 'Times New Roman', serif;
@@ -1150,13 +1151,13 @@
     text-shadow:1px 1px 2px #000b;
     color:#ffe19c;
   }
-  .book--serve .spine-title span{display:block; white-space:nowrap;}
-  .book--serve .spine-gw{
+  .book--address .spine-title span{display:block; white-space:nowrap;}
+  .book--address .spine-gw{
     margin-top:auto;
     font:italic 10px/14px Georgia, 'Times New Roman', serif;
     letter-spacing:.02em;
   }
-  .book--serve .spine-date{
+  .book--address .spine-date{
     margin:7px 0 8px;
     width:84%;
     border-top:1px solid #d5ab59;
@@ -1167,37 +1168,27 @@
     text-shadow:0 1px 2px #000b;
     color:#ffdf91;
   }
-  .book--serve .upload-date{top:19px; bottom:auto; font-size:12px;}
-  .slot--serve:is(:hover, :focus-within) .spine-num{visibility:hidden;}
-  .slot--serve .flyout{bottom:calc(130% + 17px);}
-  .slot--serve .flyout::before{
-    content:""; position:absolute; top:100%; left:0; width:92px; height:18px;
+  .book--address .upload-date{top:19px; bottom:auto; font-size:12px;}
+  .slot--address:is(:hover, :focus-within) .spine-num{visibility:hidden;}
+  .slot--address .flyout{bottom:calc(130% + 17px);}
+  .slot--address .flyout::before{
+    content:""; position:absolute; top:100%; left:0; width:100%; height:18px;
   }
-  .slot--serve .flyout-note{color:var(--gold-bright); font-size:14px;}
+  .slot--address .flyout-note{color:var(--gold-bright); font-size:14px;}
   @media (max-width:1060px){
     .wing-en .en-pod{display:grid; grid-template-columns:repeat(2, 1fr); margin-left:6px; gap:15px;}
     .wing-en .slot--cover{margin-left:8px;}
   }
   @media (max-width:900px){
     .wing-en .row{padding-top:5px;}
-    .slot--serve .flyout{display:none;}
-    .wing-en .slot--serve:is(:hover, :focus-within) .book{transform:translateY(-3px);}
+    .slot--address .flyout{display:none;}
+    .wing-en .slot--address:is(:hover, :focus-within) .book{transform:translateY(-3px);}
     .wing-en .play{width:60px; height:60px; padding:5px;}
   }
   @media (max-width:450px){
     .wing-en .wing-head{gap:7px;}
     .wing-en .wing-title{font-size:clamp(17px, 5.3vw, 23px); gap:9px;}
     .wing-en .wing-count{white-space:nowrap;}
-    .wing-en .row{gap:10px;}
-    .wing-en .en-pod{margin-left:0; gap:16px 8px;}
-    .wing-en .pod-name{font-size:11px;}
-    .wing-en .pod-state{font-size:10px;}
-    .wing-en .play{width:51px; height:51px;}
-  }
-  @media (max-width:340px){
-    .wing-en .row{gap:7px;}
-    .wing-en .en-pod{column-gap:5px;}
-    .wing-en .play{width:47px; height:47px;}
   }
   /* The statuette stands to the left of the books on the English shelf. */
   .wing-en .shelf-statuette{
@@ -1232,32 +1223,54 @@
   .wing-en .shelf-plank::before{
     content:"";
     position:absolute;
-    inset:-22px 0 100%;
+    inset:-22px 0 100%; pointer-events:none;
     background:linear-gradient(to bottom, #47291400, #59341e80 85%, #95633780);
   }
   @media (min-width:1061px){
-    .wing-en .en-pod{margin-left:10px; gap:16px;}
-    .wing-en .slot--cover{margin-left:10px;}
-    .wing-en .play{width:74px; height:74px;}
-    .wing-en .shelf-label{padding-left:12px;}
+    .wing-en .row{gap:12px;}
+    .wing-en .en-pod{margin-left:7px; gap:12px;}
+    .wing-en .slot--cover{margin-left:7px;}
+    .wing-en .play{width:64px; height:64px;}
+    .wing-en .shelf-label{padding-left:6px;}
   }
   @media (max-width:640px){
-    .wing-en .shelf-statuette{width:78px; margin-right:1px;}
+    .wing-en .shelf-statuette{width:78px; margin-right:0;}
+  }
+  @media (max-width:570px){
+    .wing-en .row{margin-inline:-10px; padding-inline:4px; gap:8px;}
+    .wing-en .en-pod{margin-left:0; column-gap:6px;}
+    .wing-en .play{width:50px; height:50px;}
+    .wing-en .pod-name{font-size:11px;}
+    .wing-en .pod-state{font-size:10px;}
   }
   @media (max-width:480px){
-    .wing-en .row{margin-inline:-10px; padding-inline:6px; gap:8px;}
-    .wing-en .en-pod{margin-left:0; column-gap:6px;}
-    .wing-en .play{width:clamp(44px, calc(50vw - 150px), 56px); aspect-ratio:1; height:auto;}
-  }
-  @media (max-width:389px){
-    .wing-en .en-pod{grid-template-columns:1fr; gap:8px;}
+    .wing-en .case{margin-inline:clamp(-10px, 20vw - 79px, 0px);}
+    .wing-en .row{gap:6px;}
+    .wing-en .en-pod{grid-template-columns:46px; gap:8px;}
+    .wing-en .play{width:44px; height:44px;}
     .wing-en .pod-item{gap:2px;}
     .wing-en .pod-label{gap:1px; line-height:1.05;}
     .wing-en .pod-state{white-space:nowrap;}
   }
-  @media (max-width:340px){
-    .wing-en .row{gap:6px;}
-    .wing-en .shelf-statuette{width:74px; margin-right:0;}
+  @media (max-width:420px){
+    .wing-en .book--address{width:clamp(56px, 25vw - 31px, 76px);}
+    .book--address .spine-gw{font-size:9px; letter-spacing:0;}
+    .book--address .spine-date{font-size:17px;}
+    .book--address .upload-date{font-size:11px; padding-inline:4px;}
+    .wing-en .shelf-statuette{width:clamp(63px, 25vw - 18px, 78px);}
+  }
+  @media (max-width:359px){
+    .wing-en .row{gap:5px;}
+    .wing-en .book:not(.book--address){width:43px;}
+  }
+  @media (max-width:375px){
+    .book--address .spine-gw{max-width:42px; font-size:10px; line-height:11px;}
+  }
+  @media (min-width:901px) and (max-width:1060px){
+    .wing-en .row{gap:10px;}
+    .wing-en .en-pod{margin-left:3px; gap:10px;}
+    .wing-en .play{width:62px; height:62px;}
+    .wing-en .shelf-label{padding-left:6px;}
   }
   /* Ειδική ελληνική έκδοση του “Make Good Men Better” */
   .book--featured-gr{
@@ -1889,14 +1902,30 @@
         In English
       </span>
       <span class="wing-thread"></span>
-      <span class="wing-count">3 volumes</span>
+      <span class="wing-count">4 volumes</span>
     </div>
     <p class="wing-intro">As in Greece we count many foreign Brethren among us, a part of our work is offered in English as well. The papers below are published in English, with their recorded readings beside them where available.</p>
     <div class="case">
       <div class="row">
+        <!-- 0027 -->
+        <div class="slot slot--address" id="freemasonry-a-way-of-life" lang="en">
+          <a class="book book--leather book--address book--way" target="_blank" rel="noopener"
+             href="library/freemasonry-a-way-of-life-2027.pdf" data-uploaded="1/1/2027"
+             aria-label="Freemasonry: A Way of Life — Ioannis Benetatos, Grand Master. 2027. Open PDF in a new tab.">
+            <span class="spine-num">No. 0027</span>
+            <span class="spine-title"><span>Freemasonry:</span> <span>A Way of Life</span></span>
+            <span class="spine-gw">Grand Master</span>
+            <time class="spine-date" datetime="2027">2027</time>
+          </a>
+          <div class="flyout flyout--wide">
+            <h4>Freemasonry: A Way of Life</h4>
+            <p class="flyout-note">An address for the second term of Ioannis Benetatos, Grand Master of the National Grand Lodge of Greece</p>
+            <a href="library/freemasonry-a-way-of-life-2027.pdf" target="_blank" rel="noopener">Read PDF →</a>
+          </div>
+        </div>
         <!-- 0026 -->
-        <div class="slot slot--serve" id="serve-to-lead" lang="en">
-          <a class="book book--leather book--serve" target="_blank" rel="noopener"
+        <div class="slot slot--address slot--serve" id="serve-to-lead" lang="en">
+          <a class="book book--leather book--address book--serve" target="_blank" rel="noopener"
              href="library/serve-to-lead-2027.pdf" data-uploaded="1/1/2027"
              aria-label="Serve to Lead or Lead to Serve? — Ioannis Benetatos, Grand Master. 2027. Open PDF in a new tab.">
             <span class="spine-num">No. 0026</span>
