@@ -571,6 +571,149 @@
     .cardinal-pages--tail{right:15px;}
   }
 
+  /* Παρακαταθήκη — first shelf. All lettering is live text. */
+  .wing-legacy{
+    container-type:inline-size;
+    scroll-margin-top:24px;
+    margin-bottom:clamp(30px, 4vw, 50px);
+  }
+  .wing-legacy .wing-title{
+    margin:0;
+    font-weight:500;
+    white-space:normal;
+    letter-spacing:.075em;
+    line-height:1.35;
+  }
+  .legacy-year{font:500 17px 'Cinzel',serif; color:var(--gold); letter-spacing:.12em;}
+  .legacy-display{
+    --wood:url("assets/legacy-shelf.webp");
+    --available:min(calc(100vw - 40px),1060px);
+    --art:clamp(var(--available),720px,calc(var(--available) * 1.77));
+    --height:calc(var(--art) * .3999);
+    position:relative;
+    isolation:isolate;
+    height:var(--height);
+    margin-bottom:48px;
+    background:var(--wood) center center / var(--art) 100% no-repeat, #29170f;
+    box-shadow:0 12px 28px -13px #000;
+  }
+  @supports (width:1cqw){
+    .legacy-display{--available:100cqw;}
+  }
+  /* Reuse the two carved posts at the visible edges when the centre is cropped. */
+  .legacy-display::before,.legacy-display::after{
+    content:"";
+    position:absolute;
+    inset-block:0;
+    width:calc(var(--art) * .087);
+    background:var(--wood) left center / var(--art) 100% no-repeat;
+    -webkit-mask-image:linear-gradient(to right,#000 79%,transparent);
+    mask-image:linear-gradient(to right,#000 79%,transparent);
+    pointer-events:none;
+  }
+  .legacy-display::before{left:0;}
+  .legacy-display::after{right:0; transform:scaleX(-1);}
+  .legacy-volume{
+    --centre:.361;
+    position:absolute;
+    left:calc(50% + var(--art) * (var(--centre) - .5));
+    top:0;
+    transform:translateX(-50%);
+    width:calc(var(--art) * .274);
+    height:100%;
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color:var(--gold-bright);
+    -webkit-tap-highlight-color:rgba(232,193,113,.12);
+  }
+  .legacy-volume:lang(en){--centre:.641;}
+  .legacy-binding{
+    position:absolute;
+    left:50%;
+    top:6.65%;
+    width:calc(var(--art) * .104);
+    height:74.8%;
+    transform:translateX(-50%);
+    transform-origin:50% 95%;
+    transition:transform .28s ease,filter .28s ease;
+    border-radius:46% 46% 18% 18% / 3.4% 3.4% 1.2% 1.2%;
+    background:var(--wood) calc(var(--art) * (.052 - var(--centre))) calc(var(--height) * -.0665) / var(--art) var(--height) no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .legacy-gilt{
+    font-family:Georgia,'Palatino Linotype',Palatino,'Times New Roman',serif;
+    font-weight:700;
+    line-height:1.2;
+    white-space:nowrap;
+    color:#ffdd85;
+    background:linear-gradient(#ac6417 1%,#ffe4a0 22%,#fff0b0 38%,#e0a643 57%,#ffe89a 76%,#bc741c 99%);
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 -1px 0 #301300) drop-shadow(0 1px 1px #200900);
+  }
+  .legacy-binding .legacy-gilt{
+    transform:rotate(-90deg);
+    font-size:calc(var(--art) * .025);
+    letter-spacing:.02em;
+  }
+  .legacy-volume:lang(en) .legacy-binding .legacy-gilt{
+    font-size:calc(var(--art) * .029);
+    letter-spacing:.065em;
+  }
+  .legacy-inscription{
+    position:absolute;
+    top:90.1%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:calc(var(--art) * .029);
+    letter-spacing:.025em;
+    filter:drop-shadow(0 -1.5px 0 #391706) drop-shadow(0 1px .5px #552105);
+  }
+  .legacy-action{
+    position:absolute;
+    top:calc(100% + 10px);
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    padding:3px 1px;
+    font-size:clamp(14px, 2.4vw, 17px);
+    line-height:1.25;
+    color:var(--ink-dim);
+  }
+  a.legacy-volume .legacy-action{color:var(--gold-bright);}
+  a.legacy-volume .legacy-action svg{vertical-align:-1px; margin-left:3px;}
+  .legacy-volume .upload-date{bottom:22%;}
+  @media (max-width:380px){
+    .legacy-action{text-wrap:balance;}
+  }
+  a.legacy-volume:is(:hover,:focus-visible) .upload-date{opacity:1; transform:translate(-50%,0);}
+  a.legacy-volume:is(:hover,:focus-visible) .legacy-binding{
+    transform:translateX(-50%) scale(1.055);
+    filter:brightness(1.15) drop-shadow(0 5px 8px rgba(0,0,0,.7));
+  }
+  a.legacy-volume:is(:hover,:focus-visible) .legacy-action{
+    color:#ffeaad;
+    text-decoration:underline;
+    text-underline-offset:4px;
+  }
+  a.legacy-volume:focus-visible{outline:none;}
+  a.legacy-volume:focus-visible .legacy-binding{outline:2px solid #fff3be;outline-offset:3px;}
+  @media (max-width:480px){
+    .wing-legacy .wing-head{gap:7px;}
+    /* Long captions must wrap so that the shelf stays centred on narrow screens. */
+    .wing-head .wing-title{white-space:normal;}
+    .wing-issues .shelf-ribbon span{flex-shrink:1;}
+    .wing-legacy .wing-title{font-size:13px;letter-spacing:.025em;}
+    .legacy-year{font-size:15px;}
+  }
+  @media (forced-colors:active){
+    .legacy-gilt{background:none;-webkit-text-fill-color:currentColor;filter:none;}
+  }
+
   /* ---------- Πέραν Της Συντεχνίας: προθήκη με ανοιχτά παράθυρα ---------- */
   .wing-beyond .case{
     padding:46px 22px 0;
@@ -1497,6 +1640,28 @@
 </header>
 
 <main>
+
+  <section class="wing wing-legacy" id="parakatathiki" aria-labelledby="wlegacy">
+    <div class="wing-head">
+      <h2 class="wing-title" id="wlegacy">Πρωτοχρονιάτικο μήνυμα και ομιλία</h2>
+      <span class="wing-thread"></span>
+      <span class="legacy-year">2027</span>
+    </div>
+    <div class="legacy-display">
+      <a class="legacy-volume" lang="el" href="library/parakatathiki-2027.pdf"
+         target="_blank" rel="noopener" data-uploaded="31/12/2026"
+         aria-label="Παρακαταθήκη — Πρωτοχρονιάτικο μήνυμα για το 2027 και ομιλία του Μεγάλου Διδασκάλου Ιωάννη Μπενετάτου. Άνοιγμα PDF 11 σελίδων σε νέα καρτέλα.">
+        <span class="legacy-binding"><span class="legacy-gilt">Παρακαταθήκη</span></span>
+        <span class="legacy-inscription legacy-gilt" aria-hidden="true">Παρακαταθήκη</span>
+        <span class="legacy-action">Ανάγνωση PDF<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg></span>
+      </a>
+      <div class="legacy-volume" id="legacy" lang="en">
+        <span class="legacy-binding"><span class="legacy-gilt">Legacy</span></span>
+        <span class="legacy-inscription legacy-gilt" aria-hidden="true">Legacy</span>
+        <span class="legacy-action">English edition coming soon</span>
+      </div>
+    </div>
+  </section>
 
   <section class="wing wing-beyond" aria-labelledby="wbeyond">
     <div class="wing-head">
